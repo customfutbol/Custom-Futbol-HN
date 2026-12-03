@@ -44,9 +44,9 @@
 <body id="inicio" class="bg-white antialiased">
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-32 sm:h-36 lg:h-40 gap-4 py-2">
+      <div class="flex items-center justify-between h-28 sm:h-32 lg:h-36 gap-4 py-2">
         <a href="#inicio" class="flex items-center gap-0.5 sm:gap-1 shrink-0">
-          <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 flex items-center justify-center">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 flex items-center justify-center">
             <svg viewBox="0 0 80 88" class="w-full h-full" role="img" aria-label="Escudo Custom Fútbol">
               <defs>
                 <linearGradient id="crestNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -77,16 +77,33 @@
               </g>
             </svg>
           </div>
-          <span id="brand-title" class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] leading-none tracking-tight -ml-2 sm:-ml-3">
+          <span id="brand-title" class="font-display font-bold text-3xl sm:text-4xl lg:text-[48px] leading-none tracking-tight -ml-2 sm:-ml-3">
             CUSTOM FÚTBOL
           </span>
         </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-5 text-sm font-semibold">
+          <a href="#catalogo" class="heading-navy-accent hover:underline underline-offset-4 transition">Catálogo</a>
+          <a href="#estudio" class="heading-navy-accent hover:underline underline-offset-4 transition">Personalizar</a>
+          <a href="#productos-preferidos" class="heading-navy-accent hover:underline underline-offset-4 transition">Preferidos</a>
+          <a href="#equipos-regalos" class="heading-navy-accent hover:underline underline-offset-4 transition">Equipos</a>
+          <a href="#informacion-contacto" class="heading-navy-accent hover:underline underline-offset-4 transition">Contacto</a>
+        </nav>
+
         <div class="flex items-center gap-2.5">
           <button id="open-cart-btn" type="button" aria-label="Abrir carrito de compras" class="inline-flex items-center gap-2 bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition whitespace-nowrap shadow-sm">
             <span>Carrito</span>
           </button>
         </div>
       </div>
+
+      <nav aria-label="Navegación móvil" class="flex md:hidden items-center justify-between gap-2 pb-2.5 pt-1 border-t border-[#F1F5F9] text-[11px] font-bold overflow-x-auto">
+        <a href="#catalogo" class="heading-navy-accent whitespace-nowrap px-1">Catálogo</a>
+        <a href="#estudio" class="heading-navy-accent whitespace-nowrap px-1">Personalizar</a>
+        <a href="#productos-preferidos" class="heading-navy-accent whitespace-nowrap px-1">Preferidos</a>
+        <a href="#equipos-regalos" class="heading-navy-accent whitespace-nowrap px-1">Equipos</a>
+        <a href="#informacion-contacto" class="heading-navy-accent whitespace-nowrap px-1">Contacto</a>
+      </nav>
     </div>
   </header>
 
@@ -248,7 +265,7 @@
     </div>
   </section>
 
-  <section id="informacion-contacto" class="w-full m-0 p-0 bg-[#8BACC9]">
+  <footer id="informacion-contacto" class="w-full m-0 p-0 bg-[#8BACC9]">
     <div class="contact-blue-card w-full py-7 sm:py-9">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -260,6 +277,9 @@
               Escríbenos para cotizaciones de equipos, dorsales especiales o consultas sobre tu pedido.
             </p>
           </div>
+          <a href="#inicio" class="self-start md:self-auto text-xs font-bold underline underline-offset-4">
+            Volver arriba
+          </a>
         </div>
         <div class="grid grid-cols-1 gap-4 pt-5">
           <div class="py-1">
@@ -273,7 +293,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </footer>
 
   <div id="cart-backdrop" class="fixed inset-0 bg-black/35 z-50 hidden opacity-0 transition-opacity duration-300"></div>
   <aside id="cart-drawer" aria-label="Carrito de compras" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl closed flex flex-col border-l border-[#E2E8F0]">
