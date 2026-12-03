@@ -44,9 +44,9 @@
 <body id="inicio" class="bg-white antialiased">
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-24 sm:h-28 lg:h-32 gap-3 lg:gap-6 py-2">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
         <a href="#inicio" class="flex items-center gap-0.5 sm:gap-1 shrink-0">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 flex items-center justify-center">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 flex items-center justify-center">
             <svg viewBox="0 0 80 88" class="w-full h-full" role="img" aria-label="Escudo Custom Fútbol">
               <defs>
                 <linearGradient id="crestNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -77,13 +77,13 @@
               </g>
             </svg>
           </div>
-          <span id="brand-title" class="font-display font-bold text-2xl sm:text-3xl lg:text-[38px] leading-none tracking-tight -ml-1.5 sm:-ml-2">
+          <span id="brand-title" class="font-display font-bold text-xl sm:text-2xl lg:text-[32px] leading-none tracking-tight -ml-1 sm:-ml-1.5">
             CUSTOM FÚTBOL
           </span>
         </a>
 
-        <div class="flex items-center gap-4 lg:gap-6 shrink-0">
-          <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-3.5 lg:gap-5 text-xs lg:text-sm font-semibold">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold">
             <a href="#inicio" class="heading-navy-accent hover:underline underline-offset-4 transition whitespace-nowrap">Inicio</a>
             <a href="#catalogo" class="heading-navy-accent hover:underline underline-offset-4 transition whitespace-nowrap">Catálogo</a>
             <a href="#estudio" class="heading-navy-accent hover:underline underline-offset-4 transition whitespace-nowrap">Estudio</a>
@@ -92,20 +92,11 @@
             <a href="#informacion-contacto" class="heading-navy-accent hover:underline underline-offset-4 transition whitespace-nowrap">Contacto</a>
           </nav>
 
-          <button id="open-cart-btn" type="button" aria-label="Abrir carrito de compras" class="inline-flex items-center gap-2 bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition whitespace-nowrap shadow-sm">
+          <button id="open-cart-btn" type="button" aria-label="Abrir carrito de compras" class="inline-flex items-center gap-2 bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] px-4 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition whitespace-nowrap shadow-sm">
             <span>Carrito</span>
           </button>
         </div>
       </div>
-
-      <nav aria-label="Navegación móvil" class="flex md:hidden items-center justify-between gap-2 pb-2.5 pt-1 border-t border-[#F1F5F9] text-[11px] font-bold overflow-x-auto">
-        <a href="#inicio" class="heading-navy-accent whitespace-nowrap px-1">Inicio</a>
-        <a href="#catalogo" class="heading-navy-accent whitespace-nowrap px-1">Catálogo</a>
-        <a href="#estudio" class="heading-navy-accent whitespace-nowrap px-1">Estudio</a>
-        <a href="#productos-preferidos" class="heading-navy-accent whitespace-nowrap px-1">Preferidos</a>
-        <a href="#equipos-regalos" class="heading-navy-accent whitespace-nowrap px-1">Equipos</a>
-        <a href="#informacion-contacto" class="heading-navy-accent whitespace-nowrap px-1">Contacto</a>
-      </nav>
     </div>
   </header>
 
@@ -529,8 +520,9 @@
         const norm = limpiarTexto(teamName);
         const img = IMAGENES_EQUIPOS.find((item) => item.match.some((pal) => norm.includes(pal)));
         if (img) {
-          const fallbackSvg = escaparAtributo(dibujarCamisetaSVG(teamName, playerName, number, sleeve, 'Camiseta'));
-          return `<img src="${img.src}" alt="${escaparAtributo(img.alt)}" class="w-full h-full object-contain" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackSvg)}')">`;
+          const svgStr = dibujarCamisetaSVG(teamName, playerName, number, sleeve, 'Camiseta');
+          const fallbackUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+          return `<img src="${img.src}" alt="${escaparAtributo(img.alt)}" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='${fallbackUrl.replace(/'/g, '%27')}';">`;
         }
         return dibujarCamisetaSVG(teamName, playerName, number, sleeve, 'Camiseta');
       }
