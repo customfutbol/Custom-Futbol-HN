@@ -499,11 +499,16 @@
         { match: ['portugal'], src: 'camiseta-portugal.png', alt: 'Camiseta Portugal' }
       ];
 
+      function escaparAtributo(texto) {
+        return String(texto || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      }
+
       function imagenMiniatura(teamName, playerName, number, sleeve) {
         const norm = limpiarTexto(teamName);
         const img = IMAGENES_EQUIPOS.find((item) => item.match.some((pal) => norm.includes(pal)));
         if (img) {
-          return `<img src="${img.src}" alt="${img.alt}" class="w-full h-full object-contain" loading="lazy">`;
+          const fallbackSvg = escaparAtributo(dibujarCamisetaSVG(teamName, playerName, number, sleeve, 'Camiseta'));
+          return `<img src="${img.src}" alt="${escaparAtributo(img.alt)}" class="w-full h-full object-contain" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackSvg)}')">`;
         }
         return dibujarCamisetaSVG(teamName, playerName, number, sleeve, 'Camiseta');
       }
